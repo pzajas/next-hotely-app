@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Award, Box, Leaf } from "lucide-react";
+import Image from "next/image";
 import { Button } from "./button";
 
 const heroFeatures = [
@@ -25,12 +25,20 @@ export function HeroBanner() {
     <section id="produkt" className="mx-auto w-full max-w-6xl bg-white">
       <div className="relative">
         <Image
-          src="/images/HERO.png"
+          src="/images/HERO_MOBILE.png"
           alt="Hotely hero banner"
           width={640}
           height={620}
           priority
-          className="h-[390px] w-full object-cover object-[62%_center] md:h-[520px] md:object-cover md:object-right"
+          className="h-[390px] w-full object-cover object-[62%_center] md:hidden"
+        />
+        <Image
+          src="/images/HERO-WEB.png"
+          alt="Hotely hero banner"
+          width={640}
+          height={620}
+          priority
+          className="hidden h-[520px] w-full object-cover object-right md:block"
         />
 
         <div className="absolute inset-y-0 left-0 flex w-[76%] max-w-[380px] items-center px-4 py-6 sm:w-[58%] sm:px-5 md:w-[46%] md:max-w-none md:px-10 md:py-8">
@@ -46,7 +54,10 @@ export function HeroBanner() {
               dla hoteli, które dbają o gości i środowisko.
             </p>
             <div className="flex w-full max-w-[220px] flex-col gap-2 sm:max-w-[240px] md:max-w-[360px] md:flex-row md:gap-3">
-              <Button withArrow className="h-9 justify-between px-3 text-[10px] md:h-11 md:flex-1 md:px-5">
+              <Button
+                withArrow
+                className="h-9 justify-between px-3 text-[10px] md:h-11 md:flex-1 md:px-5"
+              >
                 Poproś o ofertę
               </Button>
               <Button
@@ -61,7 +72,10 @@ export function HeroBanner() {
               {heroFeatures.map((feature) => (
                 <article key={feature.title} className="text-left">
                   <div className="flex items-center gap-2">
-                    <feature.icon className="h-5 w-5 shrink-0 text-black/50" strokeWidth={1.7} />
+                    <feature.icon
+                      className="h-5 w-5 shrink-0 text-black/50"
+                      strokeWidth={1.7}
+                    />
                     <h3 className="whitespace-nowrap text-[11px] font-semibold tracking-tight text-[#2a1b0f]">
                       {feature.title}
                     </h3>

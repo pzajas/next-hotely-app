@@ -19,17 +19,25 @@ const productPoints = [
 ];
 
 const productImages = [
-  "https://picsum.photos/id/1062/1200/900",
-  "https://picsum.photos/id/433/400/400",
-  "https://picsum.photos/id/823/400/400",
-  "https://picsum.photos/id/312/400/400",
+  "/images/PHOTO_1.png",
+  "/images/PHOTO_2.png",
+  "/images/PHOTO_3.png",
+  "/images/PHOTO_4.png",
 ];
 
 const productHighlights = [
-  { label: "Biodegradowalne materiały", icon: Leaf },
-  { label: "Minimalistyczny design", icon: PencilLine },
-  { label: "Idealne do hoteli 3* - 5*", icon: Tag },
-  { label: "Zgodne z normami CE", icon: ShieldCheck },
+  { id: "materials", label: "Biodegradowalne materiały", icon: Leaf },
+  { id: "design", label: "Minimalistyczny design", icon: PencilLine },
+  {
+    id: "hotels",
+    label: (
+      <>
+        Idealne do hoteli <span className="hidden md:inline"><br /></span>3* - 5*
+      </>
+    ),
+    icon: Tag,
+  },
+  { id: "ce", label: "Zgodne z normami CE", icon: ShieldCheck },
 ];
 
 export function ProductHighlight() {
@@ -152,17 +160,17 @@ export function ProductHighlight() {
           </ul>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 border-black/10 md:col-start-2 md:row-start-2 md:grid-cols-4 md:items-stretch md:divide-x md:divide-black/10 md:gap-0">
+        <div className="grid grid-cols-2 gap-4 border-black/10 md:col-start-2 md:row-start-2 md:self-center md:grid-cols-4 md:items-stretch md:divide-x md:divide-black/10 md:gap-0">
           {productHighlights.map((highlight) => (
             <article
-              key={highlight.label}
-              className="px-2 text-center md:flex md:h-full md:flex-col md:items-center md:justify-start md:px-3"
+              key={highlight.id}
+              className="px-2 text-center md:flex md:h-full md:flex-col md:items-center md:justify-center md:px-3"
             >
               <highlight.icon
                 className="mx-auto h-6 w-6 text-black/55"
                 strokeWidth={1.7}
               />
-              <p className="mt-2 text-[12px] leading-tight text-[#2a1b0f] md:text-[13px]">
+              <p className="mt-2 text-[12px] leading-tight text-[#2a1b0f] md:min-h-[2.5rem] md:text-[13px]">
                 {highlight.label}
               </p>
             </article>
