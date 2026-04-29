@@ -1,43 +1,40 @@
 "use client";
 
-import { Check, Leaf, PencilLine, ShieldCheck, Tag } from "lucide-react";
+import { Award, BadgeCheck, Check, ShieldCheck, Truck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 
 const productPoints = [
   {
-    title: "Szczoteczka do zębów z bambusa",
-    description: "miękkie włosie, biodegradowalny uchwyt",
+    title: "Lepsze doświadczenie gościa w pokoju",
+    description: "",
   },
   {
-    title: "Pasta do zębów 5 g",
-    description: "w tubce, naturalna formuła",
+    title: "Spójny, premium wizerunek hotelu",
+    description: "",
   },
   {
-    title: "Opakowanie papierowe",
-    description: "możliwość personalizacji logo Twojego hotelu",
+    title: "Personalizacja – Twoje logo na opakowaniu",
+    description: "",
+  },
+  {
+    title: "Gotowy zestaw (szczoteczka + pasta)",
+    description: "",
   },
 ];
 
 const productImages = [
-  "/images/PHOTO_1.png",
-  "/images/PHOTO_2.png",
-  "/images/PHOTO_3.png",
-  "/images/PHOTO_4.png",
+  "/images/PHOTO_1.webp",
+  "/images/PHOTO_2.webp",
+  "/images/PHOTO_3.webp",
+  "/images/PHOTO_4.webp",
 ];
 
 const productHighlights = [
-  { id: "materials", label: "Biodegradowalne materiały", icon: Leaf },
-  { id: "design", label: "Minimalistyczny design", icon: PencilLine },
-  {
-    id: "hotels",
-    label: (
-      <>
-        Idealne do hoteli <span className="hidden md:inline"><br /></span>3* - 5*
-      </>
-    ),
-    icon: Tag,
-  },
-  { id: "ce", label: "Zgodne z normami CE", icon: ShieldCheck },
+  { id: "quality", label: "Goście doceniają jakość", icon: BadgeCheck },
+  { id: "logo", label: "Twoje logo na opakowaniu", icon: Award },
+  { id: "time", label: "Gotowe w 14 dni", icon: Truck },
+  { id: "compliance", label: "Zgodne z normami hotelowymi", icon: ShieldCheck },
 ];
 
 export function ProductHighlight() {
@@ -98,21 +95,28 @@ export function ProductHighlight() {
           role="img"
           aria-label="Duże zdjęcie zestawu dentystycznego"
         >
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${productImages[activeImageIndex]})`,
-            }}
+          <Image
+            src={productImages[activeImageIndex]}
+            alt="Zestaw dentystyczny"
+            fill
+            sizes="(max-width: 768px) 100vw, 360px"
+            className="object-cover object-center"
+            priority
           />
           {previousImageIndex !== null ? (
             <div
-              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-700 ${
+              className={`absolute inset-0 transition-opacity duration-700 ${
                 isFading ? "opacity-0" : "opacity-100"
               }`}
-              style={{
-                backgroundImage: `url(${productImages[previousImageIndex]})`,
-              }}
-            />
+            >
+              <Image
+                src={productImages[previousImageIndex]}
+                alt="Zestaw dentystyczny (poprzednia wersja)"
+                fill
+                sizes="(max-width: 768px) 100vw, 360px"
+                className="object-cover object-center"
+              />
+            </div>
           ) : null}
         </div>
 
@@ -121,23 +125,42 @@ export function ProductHighlight() {
             <button
               key={imageSrc}
               type="button"
-              className="aspect-square w-full rounded-md bg-cover bg-center"
-              style={{ backgroundImage: `url(${imageSrc})` }}
+              className="relative aspect-square w-full overflow-hidden rounded-md"
               aria-label={`Miniatura zestawu dentystycznego ${index + 1}`}
               onClick={() => goToImage(productImages.indexOf(imageSrc))}
-            />
+              >
+                <Image
+                  src={imageSrc}
+                  alt={`Miniatura zestawu dentystycznego ${index + 1}`}
+                  fill
+                  sizes="(max-width: 768px) 25vw, 120px"
+                  className="object-cover object-center"
+                />
+              </button>
           ))}
         </div>
 
         <div className="md:col-start-2 md:row-start-1 md:self-start">
           <h2 className="text-[24px] font-semibold leading-[1.05] md:text-[40px] lead-text">
-            Zestaw dentystyczny
+            Co zyskuje Twój hotel
           </h2>
 
-          <p className="mt-4 text-base font-semibold text-[#2a1b0f] md:text-[20px]">
-            1 zestaw zawiera:
+          <div className="mt-3 rounded-md border border-black/10 bg-[#f9f8f6] px-3 py-2 text-[12px] leading-tight text-black/75 md:mt-4 md:px-4 md:py-3 md:text-[13px]">
+            <p className="font-semibold text-black/80">
+              Zaufanie budują hotele w całej Polsce
+            </p>
+            <p className="mt-0.5">Współpracujemy z obiektami 3★–5★</p>
+          </div>
+
+          <p className="mt-4 text-[14px] leading-tight text-black/75 md:text-[18px] md:leading-snug">
+            Zestawy, które poprawiają doświadczenie gościa
+            <span className="hidden md:inline">
+              <br />
+            </span>{" "}
+            i wzmacniają wizerunek hotelu
           </p>
-          <ul className="mt-5 space-y-4 md:space-y-5">
+
+          <ul className="mt-5 space-y-3 md:space-y-3.5">
             {productPoints.map((point) => (
               <li
                 key={point.title}
@@ -151,20 +174,26 @@ export function ProductHighlight() {
                   <span className="block text-[16px] font-semibold leading-tight md:text-[16px]">
                     {point.title}
                   </span>
-                  <span className="mt-0.5 block text-[15px] leading-tight text-black/80 md:text-[14px]">
-                    {point.description}
-                  </span>
+                  {point.description ? (
+                    <span className="mt-0.5 block text-[15px] leading-tight text-black/80 md:text-[14px]">
+                      {point.description}
+                    </span>
+                  ) : null}
                 </span>
               </li>
             ))}
           </ul>
+
+          <p className="mt-4 text-[12px] leading-tight text-black/70 md:text-[14px]">
+            Produkcja od 500 szt. • Odpowiedź w 24h
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 border-black/10 md:col-start-2 md:row-start-2 md:self-center md:grid-cols-4 md:items-stretch md:divide-x md:divide-black/10 md:gap-0">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 border-black/10 md:col-start-2 md:row-start-2 md:self-center md:grid-cols-4 md:items-stretch md:divide-x md:divide-black/10 md:gap-0">
           {productHighlights.map((highlight) => (
             <article
               key={highlight.id}
-              className="px-2 text-center md:flex md:h-full md:flex-col md:items-center md:justify-center md:px-3"
+              className="flex flex-col items-center justify-center px-2 text-center md:h-full md:px-3"
             >
               <highlight.icon
                 className="mx-auto h-6 w-6 text-black/55"

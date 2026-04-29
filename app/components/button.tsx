@@ -8,6 +8,7 @@ type ButtonProps = {
   variant?: ButtonVariant;
   className?: string;
   withArrow?: boolean;
+  onClick?: () => void;
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -22,10 +23,12 @@ export function Button({
   variant = "primary",
   className = "",
   withArrow = false,
+  onClick,
 }: ButtonProps) {
   return (
     <button
       type="button"
+      onClick={onClick}
       className={`inline-flex h-12 w-full items-center justify-center rounded-md px-5 text-[12px] font-medium leading-none whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 ${variantClasses[variant]} ${className}`}
     >
       <span>{children}</span>

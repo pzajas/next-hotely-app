@@ -2,23 +2,23 @@ import { FileText, Mail, Package, Truck } from "lucide-react";
 
 const steps = [
   {
-    title: "1. Napisz do nas",
-    description: "Wyślij zapytanie ofertowe przez formularz.",
+    title: "1. Wyślij zapytanie (30 sekund)",
+    description: "Wypełnij formularz — bez długich rozmów.",
     icon: Mail,
   },
   {
-    title: "2. Otrzymaj wycenę",
-    description: "Przygotujemy ofertę dopasowaną do Twoich potrzeb.",
+    title: "2. Otrzymaj wycenę w 24h",
+    description: "Szybko odpowiemy i przygotujemy ofertę.",
     icon: FileText,
   },
   {
     title: "3. Zamów próbki",
-    description: "Otrzymaj bezpłatne próbki i sprawdź jakość.",
+    description: "Sprawdź jakość przed decyzją.",
     icon: Package,
   },
   {
-    title: "4. Realizacja",
-    description: "Szybka produkcja i dostawa do Twojego hotelu.",
+    title: "4. Wdrażasz u siebie",
+    description: "Gotowe do wdrożenia w Twoim hotelu.",
     icon: Truck,
   },
 ];
@@ -30,7 +30,7 @@ export function HowItWorks() {
       className="mx-auto mt-0 w-full max-w-6xl bg-[#f9f8f6] px-5 py-8 md:mt-0 md:px-8 md:py-10"
     >
       <h2 className="text-center text-[24px] font-semibold leading-[1.05] md:text-[30px] lead-text">
-        Jak to działa?
+        Jak szybko możesz wdrożyć to w hotelu
       </h2>
 
       <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-4 md:gap-x-5 md:gap-y-0">
