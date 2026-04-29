@@ -1,22 +1,27 @@
-import { Award, Box, Leaf } from "lucide-react";
+import { Award, Box, BadgeCheck, Leaf } from "lucide-react";
 import Image from "next/image";
-import { Button } from "./button";
+import { ContactCtaButtons } from "./contact-cta-buttons";
 
 const heroFeatures = [
   {
-    title: "EKOLOGICZNE",
-    description: "Biodegradowalne materiały",
+    title: "Goście doceniają jakość",
+    description: "Komfort każdego dnia",
     icon: Leaf,
   },
   {
-    title: "PERSONALIZACJA",
-    description: "Twoje logo na opakowaniach",
+    title: "Twoje logo na opakowaniu",
+    description: "Personalizacja pod hotel",
     icon: Award,
   },
   {
-    title: "SZYBKA REALIZACJA",
-    description: "Produkcja od 500 szt. Krótkie terminy",
+    title: "Gotowe w 14 dni",
+    description: "Realizacja do 14 dni",
     icon: Box,
+  },
+  {
+    title: "Zgodne z normami hotelowymi",
+    description: "Odpowiednie standardy dla hoteli",
+    icon: BadgeCheck,
   },
 ];
 
@@ -44,45 +49,29 @@ export function HeroBanner() {
         <div className="absolute inset-y-0 left-0 flex w-[76%] max-w-[380px] items-center px-4 py-6 sm:w-[58%] sm:px-5 md:w-[46%] md:max-w-none md:px-10 md:py-8">
           <div className="w-full space-y-4 md:space-y-7">
             <h1 className="text-[22px] font-semibold leading-[1.05] md:text-[42px] md:leading-[1.16] lead-text">
-              Ekologiczne zestawy dentystyczne z logo Twojego hotelu
+              Podnieś standard swojego hotelu dzięki ekologicznym zestawom
+              dla gości
             </h1>
             <p className="max-w-[24ch] text-[13px] leading-tight text-[#2a1b0f] md:max-w-[38ch] md:text-[16px] md:leading-relaxed">
-              Bambusowe szczoteczki i pasta do zębów
-              <span className="hidden md:inline">
-                <br />
-              </span>{" "}
-              dla hoteli, które dbają o gości i środowisko.
+              Estetyczne, ekologiczne zestawy, które poprawiają
+              doświadczenie gościa i wizerunek hotelu.
             </p>
             <div className="flex w-full max-w-[220px] flex-col gap-2 sm:max-w-[240px] md:max-w-[360px] md:flex-row md:gap-3">
-              <Button
-                withArrow
-                className="h-9 justify-between px-3 text-[10px] md:h-11 md:flex-1 md:px-5"
-              >
-                Poproś o ofertę
-              </Button>
-              <Button
-                variant="outline"
-                className="h-9 px-3 text-[10px] md:h-11 md:flex-1 md:px-5"
-              >
-                Zamów bezpłatne próbki
-              </Button>
+              <ContactCtaButtons />
             </div>
 
-            <div className="hidden md:grid md:grid-cols-3 md:gap-5 md:pt-4">
+            <div className="hidden md:grid md:grid-cols-4 md:gap-8 md:pt-4">
               {heroFeatures.map((feature) => (
-                <article key={feature.title} className="text-left">
-                  <div className="flex items-center gap-2">
+                <article key={feature.title} className="text-center">
+                  <div className="flex flex-col items-center gap-2">
                     <feature.icon
                       className="h-5 w-5 shrink-0 text-black/50"
                       strokeWidth={1.7}
                     />
-                    <h3 className="whitespace-nowrap text-[11px] font-semibold tracking-tight text-[#2a1b0f]">
+                    <h3 className="text-[11px] font-semibold leading-tight tracking-tight text-[#2a1b0f]">
                       {feature.title}
                     </h3>
                   </div>
-                  <p className="mt-1 text-[11px] leading-tight text-black/75">
-                    {feature.description}
-                  </p>
                 </article>
               ))}
             </div>

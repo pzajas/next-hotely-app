@@ -37,17 +37,6 @@ export function TopBar() {
           ))}
         </nav>
 
-        <button
-          type="button"
-          aria-label="Open navigation menu"
-          className="inline-flex h-10 w-10 items-center justify-center text-neutral-800 md:hidden"
-        >
-          <span className="sr-only">Open menu</span>
-          <span className="flex flex-col gap-1.5">
-            <span className="block h-0.5 w-6 bg-current" />
-            <span className="block h-0.5 w-6 bg-current" />
-          </span>
-        </button>
         <a
           href="#kontakt"
           className="hidden h-11 items-center justify-center rounded-md border border-[#382612] bg-[#382612] px-5 text-sm font-medium text-white transition-colors hover:border-[#4a3219] hover:bg-[#4a3219] md:inline-flex"

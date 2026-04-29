@@ -2,23 +2,23 @@ import { BadgeCheck, Box, Leaf, ShieldCheck } from "lucide-react";
 
 const features = [
   {
-    title: "EKOLOGICZNE",
-    description: "Biodegradowalne materiały",
+    title: "Goście doceniają jakość",
+    description: "Komfort każdego dnia",
     icon: Leaf,
   },
   {
-    title: "PERSONALIZACJA",
-    description: "Twoje logo na opakowaniach",
+    title: "Twoje logo na opakowaniu",
+    description: "Personalizacja pod hotel",
     icon: BadgeCheck,
   },
   {
-    title: "SZYBKA REALIZACJA",
-    description: "Produkcja od 500 szt. Krótkie terminy",
+    title: "Gotowe w 14 dni",
+    description: "Realizacja do 14 dni",
     icon: Box,
   },
   {
-    title: "ZGODNE Z NORMAMI",
-    description: "Potwierdzony certyfikat CE",
+    title: "Zgodne z normami hotelowymi",
+    description: "Standardy dla hoteli",
     icon: ShieldCheck,
   },
 ];
@@ -41,9 +41,6 @@ export function FeaturesStrip() {
             <h3 className="mt-2.5 text-[12px] font-semibold tracking-tight text-[#2a1b0f] md:mt-3 md:text-[22px]">
               {feature.title}
             </h3>
-            <p className="mt-1.5 max-w-[16ch] text-[11px] leading-tight text-black/75 md:mt-2 md:max-w-[24ch] md:text-lg">
-              {feature.description}
-            </p>
           </article>
         ))}
       </div>
